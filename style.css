@@ -1,0 +1,196 @@
+/*   Project Title: Password Strength Analyzer
+
+     Name: Ayan Ullah         Roll No: 323
+
+     Semester: 7th            Department: Information Technology
+
+     Subject: Cybersecurity   Lecturer: Arbab Waseem Abbas */
+
+/* ---------------------------------------------------------
+   Password Strength Analyzer - CSS
+   CSS controls the appearance, colors, spacing and layout.
+   --------------------------------------------------------- */
+
+/* Color variables make the design easier to customize */
+:root {
+    --bg: #0b1220;
+    --panel: #121d31;
+    --text: #eef4ff;
+    --muted: #a8b5ca;
+    --line: #293851;
+    --accent: #67e8b5;
+}
+
+/* Include padding and borders in each element's total size */
+* {
+    box-sizing: border-box;
+}
+
+/* Main page background and font */
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 28px 16px;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at top, #1a3150 0, #0b1220 55%);
+    font-family: Arial, sans-serif;
+    color: var(--text);
+}
+
+/* Main application panel */
+.card {
+    width: min(100%, 560px);
+    background: rgba(18, 29, 49, 0.97);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 22px 70px #0008;
+}
+
+/* Small heading above the title */
+.tag {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin: 10px 0 8px;
+    font-size: 29px;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* Labels and password input */
+label {
+    display: block;
+    margin: 22px 0 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.inputrow {
+    display: flex;
+    gap: 8px;
+}
+
+input {
+    min-width: 0;
+    flex: 1;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #40516c;
+    background: #0b1425;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--accent);
+}
+
+/* Show/Hide button */
+button {
+    border: 0;
+    border-radius: 10px;
+    padding: 0 15px;
+    background: #24415a;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.2);
+}
+
+/* Password strength meter */
+.meter {
+    height: 10px;
+    background: #26364d;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0 8px;
+}
+
+#fill {
+    height: 100%;
+    width: 0;
+    background: #ef6b73;
+    transition: width 0.2s, background 0.2s;
+}
+
+#rating {
+    font-size: 19px;
+    font-weight: bold;
+    margin: 8px 0 16px;
+}
+
+/* Arrange the six security checks in two columns */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.item {
+    background: #0c1729;
+    border: 1px solid var(--line);
+    padding: 12px;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.item span {
+    float: right;
+    font-weight: bold;
+    color: #ef6b73;
+}
+
+/* A passed check gets a green tick */
+.item.pass span {
+    color: var(--accent);
+}
+
+h2 {
+    font-size: 16px;
+    margin: 23px 0 9px;
+}
+
+ul {
+    padding-left: 20px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+/* Privacy and limitation note at the bottom */
+.notice {
+    font-size: 12px;
+    border-top: 1px solid var(--line);
+    padding-top: 15px;
+    margin-top: 22px;
+}
+
+/* Make the layout fit smaller mobile screens */
+@media (max-width: 430px) {
+    .card {
+        padding: 22px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
